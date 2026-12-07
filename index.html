@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>為什麼古中醫說「肝主筋」？從義大利 Stecco 筋膜學透視解讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu Bar */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation (Safe from Netlify Logo on Bottom-Right) */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer (Top-Right / Side Panel, stays clear of Bottom-Right Netlify Logo) */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .notes-content p + p {
+    margin-top: 12px;
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 820px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .split-wide-img {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 32px 34px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    line-height: 1.45;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .quote-box {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    padding: 14px 18px;
+    background: var(--sand);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 16px;
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .split, .split-wide-img, .card-grid-2, .card-grid-3 {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span>肝主筋 × 義大利 Stecco 筋膜學</span>
+    </div>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">肝主筋</button>
+        <button class="menu-btn" data-goto="3">T9 三穴</button>
+        <button class="menu-btn" data-goto="5">三分治</button>
+        <button class="menu-btn" data-goto="6">七分養</button>
+        <button class="menu-btn" data-goto="9">情緒微練習</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide bg-cyan active" data-note="古中醫講「肝主筋」，常被誤以為只是抽象的五行歸類。今天我們用義大利筋膜操作學派（Stecco Fascial Manipulation，由 Luigi Stecco 創立、帕多瓦大學解剖學團隊奠基）的現代視角，拆解背部 T9 水平線上的三個關鍵穴位，並帶出「三分治、七分養」的實作方法。">
+      <span class="tag-pill">古中醫智慧 × 現代筋膜解剖</span>
+      <h1>為什麼古中醫說「肝主筋」？</h1>
+      <p class="subtitle">義大利 Stecco 筋膜學 × T9 三穴 × 三分治七分養</p>
+      <p style="margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+      <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-ivory" data-note="中醫說的「筋」，從來不只指肌腱，而是涵蓋肌腱、韌帶、關節囊與深層筋膜（Deep Fascia）的全身連續張力網。而中醫的「肝」，在功能上高度對應微循環儲備（藏血）、自律神經張力調控（疏泄），以及橫膈膜與內臟筋膜的力學軸心。">
+      <span class="tag-pill">核心轉譯</span>
+      <h2>古人說的「肝」與「筋」</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">筋</span> ＝ 全身連續張力網</div>
+          <p class="card-kpi">肌腱 × 韌帶 × 關節囊 × 深層筋膜</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">肝</span> ＝ 循環 × 自律神經</div>
+          <p class="card-kpi">微循環儲備 × 橫膈膜 × 內臟筋膜</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-celadon-soft" data-note="在 Stecco 筋膜學中，深層筋膜各層靠透明質酸（Hyaluronan）潤滑。微循環充足（肝血濡養）時，透明質酸呈流體態，筋膜滑動順暢；循環停滯時則會聚合變黏稠、產生緻密化（Densification），導致僵硬抽筋。另一方面，情緒鬱悶會讓交感神經亢奮，直接刺激筋膜內的肌成纖維細胞收縮，並鎖死橫膈膜，經由 T5–T9 大內臟神經反射到背部緊繃。">
+      <span class="tag-pill">兩大生理機制</span>
+      <h2>血虛會僵、鬱悶會緊</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">肝血濡養</span> → 透明質酸</div>
+          <p class="card-kpi">血流足：流體滑順<br>循環差：<strong>緻密化</strong>卡頓</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">肝氣疏泄</span> → 情緒收縮筋膜</div>
+          <p class="card-kpi">交感亢奮 → 肌成纖維細胞收縮<br>橫膈膜鎖死 → T5–T9 背部緊繃</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-ivory" data-note="背部第 9 胸椎（T9）水平線上有三個「專管人體筋」的穴位。依標準骨度分寸法，脊柱正中線到肩胛骨內側緣正好是 3 寸：正中線是筋縮（0 寸），中點是肝俞（1.5 寸），肩胛骨內側緣垂直延長線則是魂門（3 寸）。由內而外剛好橫切 Stecco 的中軸錨點、協調中心 CC 與融合中心 CF。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">解剖實證</span>
+          <h2>T9 水平線三穴</h2>
+          <ul class="big-list">
+            <li><strong>筋縮 (0 寸)</strong>：中軸支點</li>
+            <li><strong>肝俞 (1.5 寸)</strong>：協調中心 CC</li>
+            <li><strong>魂門 (3 寸)</strong>：融合中心 CF</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/t9_acupoints.jpg" alt="T9 水平線三穴 Stecco 筋膜對應圖">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-celadon-soft" data-note="《靈樞》說「足厥陰…標在背俞也」，肝俞位於豎脊肌深層，高度重合 Stecco 的 RE-TH 協調中心，能重置異常放電的肌梭。而《靈樞》又說「隨神往來者謂之魂」，魂門位於肝俞外側 3 寸，是胸廓旋轉與呼吸節律出入的「門戶」（融合中心 CF）。一條線同時處理三個節點，就能兼顧「調肝」與「調筋」。">
+      <span class="tag-pill">《靈樞》× Stecco</span>
+      <h2>一條線，調肝也調筋</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title">筋縮 GV8</div>
+          <div class="quote-box">主治筋脈拘急</div>
+          <p class="card-kpi">中軸張力錨點</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title">肝俞 BL18</div>
+          <div class="quote-box">足厥陰，標在背俞</div>
+          <p class="card-kpi">協調中心 CC</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title">魂門 BL47</div>
+          <div class="quote-box">肝藏血，血舍魂</div>
+          <p class="card-kpi">融合中心 CF</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-ivory" data-note="調理筋膜講究「三分治、七分養」。Stecco 手法的核心不是大力猛按，而是針對硬結做 1.5 到 2 分鐘的緩慢微幅剪力摩擦，讓透明質酸升溫軟化。肝俞用雙球或花生球做 1–2 公分微幅摩擦；魂門用單球微側轉 15–20 度配合後背呼吸畫圓；筋縮位於脊椎骨面，嚴禁硬球頂壓，改用花生球凹槽避開棘突或溫敷減壓。">
+      <span class="tag-pill">三分治 × Stecco 調整</span>
+      <h2>緩慢摩擦升溫，化開緻密化</h2>
+      <div class="card-grid-3">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">1.</span> 肝俞 1.5 寸</div>
+          <p class="card-kpi">雙球微幅摩擦<br>1.5–2 分鐘軟化</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">2.</span> 魂門 3 寸</div>
+          <p class="card-kpi">微側轉 15–20°<br>畫圓 ＋ 後背呼吸</p>
+        </div>
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">3.</span> 筋縮中線</div>
+          <p class="card-kpi"><strong>禁壓脊椎骨</strong><br>花生球避棘突 / 熱敷</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-celadon-soft" data-note="七分養動作一：側臥書本開合（Open Book Rotation），專門釋放魂門 CF 與下胸廓旋轉。側臥雙膝屈曲 90 度併攏固定骨盆，雙手前伸合掌；吐氣時上方手臂緩慢向後展開畫大弧，視線跟隨指尖，感受 T9 水平線柔和擰轉。每側 6–8 次慢呼吸。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">七分養 × 動作一</span>
+          <h2>側臥書本開合</h2>
+          <ul class="big-list">
+            <li>目標：<strong>魂門 CF</strong> 胸廓旋轉</li>
+            <li>吐氣向後畫弧展開</li>
+            <li>每側 6–8 次慢呼吸</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/ex1_openbook.jpg" alt="側臥書本開合">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-ivory" data-note="七分養動作二：四足跪姿穿針引線（Thread the Needle），連動肝俞 CC 與後肋呼吸。一手掌心朝上穿過對側腋下貼地滑出，讓肩背與太陽穴輕靠地面；停留時做 3–5 次深慢後背呼吸，刻意將吸氣送到 T9 後肋與肩胛下方，吐氣完全卸力。每側 3 組。">
+      <div class="split">
+        <div>
+          <span class="tag-pill">七分養 × 動作二</span>
+          <h2>四足穿針引線</h2>
+          <ul class="big-list">
+            <li>目標：<strong>肝俞 CC</strong> 後肋開展</li>
+            <li>穿腋貼地，深慢後背呼吸</li>
+            <li>每側停留 3–5 息 × 3 組</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/ex2_thread.jpg" alt="四足跪姿穿針引線">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide bg-celadon-soft" data-note="七分養動作三：坐姿 T9 分節貓牛式（Seated Segmental Cat-Cow），解除筋縮中軸拘急。端坐並將注意力鎖定在肩胛骨下緣下方（T9 處）；吸氣時微挺胸讓 T9 輕柔前推延展，吐氣時微含胸讓 T9 向後飽滿拱開，如拉開拉鍊般釋放中軸張力。慢速重複 8–10 次。">
+      <div class="split-wide-img">
+        <div>
+          <span class="tag-pill">七分養 × 動作三</span>
+          <h2>坐姿 T9 分節貓牛</h2>
+          <ul class="big-list">
+            <li>目標：<strong>筋縮</strong> 中軸減壓</li>
+            <li>吸氣延展 / 吐氣拱開</li>
+            <li>慢速重複 8–10 次</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/ex3_catcow.jpg" alt="坐姿 T9 分節貓牛式">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide bg-cyan" data-note="最後是隨時可做的 60 秒情緒釋放微練習：生理嘆息加後肋低頻哼鳴。當情緒壓力引發交感亢奮、肌成纖維細胞收縮筋膜時，用鼻子吸氣至七分滿，停半秒再短促補吸一口撐開 T9 後肋；接著用 6–8 秒極慢吐氣，發出低沉的「嗯（Mmm）」聲感受後背共振。連續 3–5 次即可啟動迷走神經制動，讓橫膈膜與深層筋膜迅速卸力。">
+      <span class="tag-pill">七分養 × 60 秒微練習</span>
+      <h2>生理嘆息 ＋ 後肋哼鳴</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">怎麼做</span> 3–5 循環</div>
+          <p class="card-kpi">鼻吸兩段撐開後肋<br>6–8 秒低頻「嗯」慢吐</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">為什麼</span> 降交感張力</div>
+          <p class="card-kpi">啟動迷走神經制動<br>解除情緒引發的筋膜收縮</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 10</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    // Update speaker notes
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    // Highlight section button
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
